@@ -767,9 +767,10 @@ class NlgalNlgalSpectrum(LingalLingalSpectrum):
     We might want to revise how that all works at some point
     as it seems a bit clumsy. But oh well.
     """
-    def prepare(self, block, pt_type="oneloop_eul_bk", **kwargs):
+    def prepare(self, block, pt_type="oneloop_eul_bk", sublowk=False, **kwargs):
 
         self.pt_type = pt_type
+        self.sublowk = sublowk
 
         # Load bias values into a dictionary
         self.bias_values_a, self.lin_bias_values_a = self.load_bias(
@@ -817,7 +818,7 @@ class NlgalNlgalSpectrum(LingalLingalSpectrum):
         # Get the full non-linear P_gg(k) from fastpt
         P_gg, P_gg_terms = get_PXX(self.bias_values_a[bin1],
             self.bias_values_b[bin2], self.Pk_basis_funcs,
-            self.pt_type)
+            self.pt_type, self.sublowk)
 
         # We inherit the compute method (and thus
         # compute_limber and compute_exact methods)
@@ -1444,6 +1445,9 @@ class SpectrumCalculator(object):
     spectrumType = SpectrumType
 
     def __init__(self, options):
+
+        self.sublowk = options.get_bool(option_section, "sublowk", False)
+
         # General options
         self.verbose = options.get_bool(option_section, "verbose", False)
         self.fatal_errors = options.get_bool(option_section, "fatal_errors", False)
@@ -1935,7 +1939,7 @@ class SpectrumCalculator(object):
             spectrum.section_name in self.auto_only_section_names)
 
         # Set up nay required power splines
-        spectrum.prepare(block, lin_bias_prefix=self.lin_bias_prefix)
+        spectrum.prepare(block, lin_bias_prefix=self.lin_bias_prefix, sublowk=self.sublowk)
 
         if self.verbose:
             print(f"Computing spectrum {spectrum.__class__.__name__} ({spectrum.section_name}) for samples"
@@ -1970,6 +1974,10 @@ class SpectrumCalculator(object):
                 else:
                     ell, c_ell = spectrum.compute(block, self.ell, i+1, j+1,
                         sig_over_dchi_limber=self.sig_over_dchi)
+
+                if self.sublowk and spectrum.section_name == 'galaxy_cl' and i==j:
+                    alpha_P = block['non_poisson_shot_noise', f'alpha_P_{i+1}']
+                    cell += alpha_P
 
                 # Convolution with the mask if asked
                 if self.mask_convolution != 'None':
