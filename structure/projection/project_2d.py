@@ -1977,7 +1977,9 @@ class SpectrumCalculator(object):
 
                 if self.sublowk and spectrum.section_name == 'galaxy_cl' and i==j:
                     alpha_P = block['non_poisson_shot_noise', f'alpha_P_{i+1}']
-                    cell += alpha_P
+                    nbar = block['non_poisson_shot_noise', f'nbar_{i+1}']
+                    c_ell += alpha_P/nbar
+
 
                 # Convolution with the mask if asked
                 if self.mask_convolution != 'None':

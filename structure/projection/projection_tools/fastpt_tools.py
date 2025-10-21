@@ -444,7 +444,6 @@ def get_PXX(bias_values_bin1, bias_values_bin2, Pk_basis_funcs, pt_type, sublowk
             + bv2["b1E"]*bv1["bkE"]) * Pk_basis_funcs["k2P"])
 
         if sublowk:
-            print('coucou : ', sublowk)
             Pk_terms["Pd2d2"] = 0.25 * bv1["b2E"] * bv2["b2E"] * (Pk_basis_funcs["Pd2d2"] - 2.*Pk_basis_funcs["sig4"])
 
             Pk_terms["Pd2s2"] = (0.25 * (bv2["b2E"]*bv1["bsE"] +
