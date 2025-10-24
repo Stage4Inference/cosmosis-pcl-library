@@ -1447,6 +1447,7 @@ class SpectrumCalculator(object):
     def __init__(self, options):
 
         self.sublowk = options.get_bool(option_section, "sublowk", False)
+        self.shot_noise_bias = options.get_bool(option_section, "shot_noise_bias", False)
 
         # General options
         self.verbose = options.get_bool(option_section, "verbose", False)
@@ -1975,7 +1976,7 @@ class SpectrumCalculator(object):
                     ell, c_ell = spectrum.compute(block, self.ell, i+1, j+1,
                         sig_over_dchi_limber=self.sig_over_dchi)
 
-                if self.sublowk and spectrum.section_name == 'galaxy_cl' and i==j:
+                if self.shot_noise_bias and spectrum.section_name == 'galaxy_cl' and i==j:
                     alpha_P = block['non_poisson_shot_noise', f'alpha_P_{i+1}']
                     nbar = block['non_poisson_shot_noise', f'nbar_{i+1}']
                     c_ell += alpha_P/nbar
