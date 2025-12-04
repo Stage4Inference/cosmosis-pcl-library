@@ -1480,6 +1480,7 @@ class SpectrumCalculator(object):
         # Convolution
         self.mask_convolution = options.get_string(option_section, "mask_convolution", None)
         self.NmtWorkspace_name = options.get_string(option_section, "NmtWorkspace_name", "")
+        self.mm_heracles_file = options.get_string(option_section, "mm_heracles_file", "")
 
         # And the req ell ranges.
         # We have some different options for this.
@@ -1564,11 +1565,14 @@ class SpectrumCalculator(object):
 
         # Load the NaMaster workspaces for the theory convolution
         if self.mask_convolution != 'None':
+            if self.mask_convolution == 'coupled_heracles':
+                self.mm_heracles_dic = np.load(self.mm_heracles_file, allow_pickle=True).item()
             self.workspace_dic = {}
             for spectrum in self.req_spectra :
                 self.workspace_dic[spectrum.section_name] = nmt.NmtWorkspace()
                 self.workspace_dic[spectrum.section_name].read_from\
                     (f'{self.NmtWorkspace_name}_{spectrum.section_name}.fits')
+
 
         self.kernels = {}
         self.power = {}
@@ -1916,6 +1920,38 @@ class SpectrumCalculator(object):
 
         return conv_cl[0]
 
+    def convolve_heracles(self, ell, cl, spectrum_name, i, j):
+        workspace = self.workspace_dic[spectrum_name]
+        lmax_wsp = workspace.wsp.lmax # Get the maximum ell used in the given binning scheme
+        ell_all = np.arange(0,lmax_wsp+1) # Get all ell between 0 and lmax
+        interp_cl = interp.interp1d(ell, cl, fill_value="extrapolate", bounds_error=False)(ell_all) # Interpolate the Cl
+
+        if spectrum_name == 'galaxy_cl':
+            cl_in = np.array([interp_cl])
+
+        elif spectrum_name == 'galaxy_shear_cl':
+            cl_in = np.array([interp_cl, np.zeros_like(interp_cl)])
+
+        elif spectrum_name == 'shear_cl':
+            cl_in = np.array([interp_cl, np.zeros_like(interp_cl),
+                              np.zeros_like(interp_cl), np.zeros_like(interp_cl)])
+
+        else:
+            raise ValueError(f"This spectrum type '{self.spectrum_name}'"
+                             "Is not yet supported by the convolution")
+
+        if spectrum_name == 'shear_cl':
+            conv_cl_EE = self.mm_heracles_dic[f'G{j}-G{i}']@cl_in[0][:self.mm_heracles_dic[f'G{j}-G{i}'].shape[1]]
+            conv_cl = np.array([conv_cl_EE, np.zeros_like(conv_cl_EE),
+                                np.zeros_like(conv_cl_EE), np.zeros_like(conv_cl_EE)])
+            # conv_cl = self.bin_cell(conv_cl, workspace)
+
+        else:
+            conv_cl = workspace.couple_cell(np.array(cl_in))
+            conv_cl = self.bin_cell(conv_cl, workspace)
+
+        return conv_cl[0]
+
     def compute_spectrum(self, block, spectrum):
 
         # Save some naming about the spectrum
@@ -1984,7 +2020,10 @@ class SpectrumCalculator(object):
 
                 # Convolution with the mask if asked
                 if self.mask_convolution != 'None':
-                    c_ell_tosave = self.convolve(ell, c_ell, spectrum.section_name)
+                    if self.mask_convolution == 'decoupled' or self.mask_convolution == 'coupled':
+                        c_ell_tosave = self.convolve(ell, c_ell, spectrum.section_name)
+                    if self.mask_convolution == 'coupled_heracles':
+                        c_ell_tosave = self.convolve_heracles(ell, c_ell, spectrum.section_name, i, j)
                     binning = list(self.workspace_dic.items())[0][1].wsp.bin
                     ell_tosave = nmt.nmtlib.get_ell_eff(binning,
                                                         c_ell_tosave.size)
