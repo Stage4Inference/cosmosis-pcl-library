@@ -1,0 +1,2028 @@
+# This .yml file allows to define a base euclid_analyze.ini file and use as the parent for other runs witht he corresponding modifications.
+# For more information, see: https://cosmosis.readthedocs.io/en/latest/features/campaign.html
+
+# In this euclid_campaign_IA_study.yml file, I change the bias model and the scale cuts, defined by kmax_DES.
+
+# All the outputs will go in a subdirectory of the output directory
+output_dir: "/gpfs/scratch/ice71/chains_sylvain/30deg_fs_3x2_kmax/"
+
+output_name: "30deg_6EP_sharpcut_3x2_{name}"
+
+# The list of runs
+runs:
+  # This fiducial run is loaded directly from an ini file
+  # to start with, then modifications applied
+  - name: linbias_cosmo4_ggl01_wl1_base
+    base: working_dir/param_files/30deg_nlbias/analyze/30deg_6EP_3x2_linbias_basecampaign_analyze.ini
+
+  - name: linbias_cosmo4_ggl01_wl1
+    parent: linbias_cosmo4_ggl01_wl1_base
+    components:
+    - shapenoise_DV
+
+  - name: linbias_cosmo4_ggl01_wl1_lmin20
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_01_lmin20
+
+  - name: linbias_cosmo4_ggl02_wl1
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_02
+
+  - name: linbias_cosmo4_ggl02_wl1_lmin20
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_02_lmin20
+
+  - name: linbias_cosmo4_ggl03_wl1
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_03
+
+  - name: linbias_cosmo4_ggl03_wl1_lmin20
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_03_lmin20
+
+  - name: linbias_cosmo4_ggl04_wl1
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_04
+
+  - name: linbias_cosmo4_ggl04_wl1_lmin20
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_04_lmin20
+
+  - name: linbias_cosmo4_ggl05_wl1
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_05
+
+  - name: linbias_cosmo4_ggl05_wl1_lmin20
+    parent: linbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_05_lmin20
+
+  - name: linbias_cosmo4_ggl02_wl1_zdep_SDV
+    parent: linbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - remove_namaster_scale_cut
+    - kmaxwl_10_lmin100_cosmosis
+    - kmaxggl_02_lmin20_cosmosis
+    - zdep_SDV
+
+  - name: nonlinbias_cosmo4_ggl01_wl1
+    parent: linbias_cosmo4_ggl01_wl1_base
+    components:
+    - nlbias
+    - shapenoise_DV
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_01_lmin20
+
+  - name: nonlinbias_cosmo4_ggl02_wl1
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_02
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_02_lmin20
+
+  - name: nonlinbias_cosmo4_ggl03_wl1
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_03
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_03_lmin20
+
+  - name: nonlinbias_cosmo4_ggl04_wl1
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_04
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_04_lmin20
+
+  - name: nonlinbias_cosmo4_ggl05_wl1
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_05
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_05_lmin20
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_06_lmin20
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_07_lmin20
+
+  - name: nonlinbias_cosmo4_ggl08_wl1_lmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1
+    components:
+    - kmaxggl_08_lmin20
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl03_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl05_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl06_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_wllmin20
+    parent: nonlinbias_cosmo4_ggl07_wl1_lmin20
+    components:
+    - kmaxwl_10_lmin20
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - nonlocal_bias
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - nonlocal_bias
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl03_wl1_lmin20
+    components:
+    - nonlocal_bias
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20
+    components:
+    - nonlocal_bias
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl05_wl1_lmin20
+    components:
+    - nonlocal_bias
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl06_wl1_lmin20
+    components:
+    - nonlocal_bias
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl07_wl1_lmin20
+    components:
+    - nonlocal_bias
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl03_wl1_lmin20
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl05_wl1_lmin20
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl06_wl1_lmin20
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl07_wl1_lmin20
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_heraclesmm
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_largepriors
+    components:
+    - heracles_mm
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_heraclesmm
+    parent: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_largepriors
+    components:
+    - heracles_mm
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_heraclesmm
+    parent: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_largepriors
+    components:
+    - heracles_mm
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_heraclesmm
+    parent: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_largepriors
+    components:
+    - heracles_mm
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_heraclesmm
+    parent: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_largepriors
+    components:
+    - heracles_mm
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_heraclesmm
+    parent: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_largepriors
+    components:
+    - heracles_mm
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_heraclesmm
+    parent: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_largepriors
+    components:
+    - heracles_mm
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_WLSDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_largepriors
+    components:
+    - WLSDV
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_WLSDV
+    parent: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_largepriors
+    components:
+    - WLSDV
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_WLSDV
+    parent: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_largepriors
+    components:
+    - WLSDV
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_WLSDV
+    parent: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_largepriors
+    components:
+    - WLSDV
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_WLSDV
+    parent: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_largepriors
+    components:
+    - WLSDV
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_WLSDV
+    parent: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_largepriors
+    components:
+    - WLSDV
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_WLSDV
+    parent: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_largepriors
+    components:
+    - WLSDV
+
+  - name: linbias_cosmo4_ggl02_wl1_WLSDV
+    parent: linbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - WLSDV
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_sublowk_ap
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_largepriors
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_sublowk_ap
+    parent: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_largepriors
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_sublowk_ap
+    parent: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_largepriors
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_sublowk_ap
+    parent: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_largepriors
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_sublowk_ap
+    parent: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_largepriors
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_sublowk_ap
+    parent: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_largepriors
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_sublowk_ap
+    parent: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_largepriors
+    components:
+    - sublowk
+
+  - name: nonlinbias_fixedcosmo_ggl01_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_fixedcosmo_ggl02_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl02_wl1_nonlocfree
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_fixedcosmo_ggl03_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl03_wl1_nonlocfree
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_fixedcosmo_ggl04_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl04_wl1_nonlocfree
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_fixedcosmo_ggl05_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl05_wl1_nonlocfree
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_fixedcosmo_ggl06_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl06_wl1_nonlocfree
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_fixedcosmo_ggl07_wl1_nonlocfree
+    parent: nonlinbias_cosmo4_ggl07_wl1_nonlocfree
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_fixedcosmo_ggl05_wl1_nonlocfree_largepriors
+    parent: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_largepriors
+    components:
+    - fixed_cosmo
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_sublowk
+    parent: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_sublowk
+    parent: nonlinbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_sublowk
+    parent: nonlinbias_cosmo4_ggl03_wl1_lmin20
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_sublowk
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_sublowk
+    parent: nonlinbias_cosmo4_ggl05_wl1_lmin20
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_sublowk
+    parent: nonlinbias_cosmo4_ggl06_wl1_lmin20
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_sublowk
+    parent: nonlinbias_cosmo4_ggl07_wl1_lmin20
+    components:
+    - sublowk
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_SNbias
+    parent: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - shot_noise_bias_nosublowk
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_SNbias
+    parent: nonlinbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - shot_noise_bias_nosublowk
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_SNbias
+    parent: nonlinbias_cosmo4_ggl03_wl1_lmin20
+    components:
+    - shot_noise_bias_nosublowk
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_SNbias
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20
+    components:
+    - shot_noise_bias_nosublowk
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_SNbias
+    parent: nonlinbias_cosmo4_ggl05_wl1_lmin20
+    components:
+    - shot_noise_bias_nosublowk
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_SNbias
+    parent: nonlinbias_cosmo4_ggl06_wl1_lmin20
+    components:
+    - shot_noise_bias_nosublowk
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_SNbias
+    parent: nonlinbias_cosmo4_ggl07_wl1_lmin20
+    components:
+    - shot_noise_bias_nosublowk
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree
+    components:
+    - remove_namaster_scale_cut
+    - kmaxwl_10_lmin20_cosmosis
+    - kmaxggl_01_lmin20_cosmosis
+    - SDV
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    components:
+    - kmaxggl_02_lmin20_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    components:
+    - kmaxggl_03_lmin20_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    components:
+    - kmaxggl_04_lmin20_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    components:
+    - kmaxggl_05_lmin20_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    components:
+    - kmaxggl_06_lmin20_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    components:
+    - kmaxggl_07_lmin20_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_wllmin100_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_SDV
+    components:
+    - kmaxwl_10_lmin100_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_wllmin100_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_SDV
+    components:
+    - kmaxwl_10_lmin100_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_wllmin100_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_SDV
+    components:
+    - kmaxwl_10_lmin100_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_wllmin100_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_SDV
+    components:
+    - kmaxwl_10_lmin100_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_wllmin100_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_SDV
+    components:
+    - kmaxwl_10_lmin100_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_wllmin100_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_SDV
+    components:
+    - kmaxwl_10_lmin100_cosmosis
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_wllmin100_nonlocfree_SDV
+    parent: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_SDV
+    components:
+    - kmaxwl_10_lmin100_cosmosis
+
+######## SSC ########
+
+  - name: linbias_cosmo4_ggl01_wl1_lmin20_SSC
+    parent: linbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - SSC
+
+  - name: linbias_cosmo4_ggl02_wl1_lmin20_SSC
+    parent: linbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - SSC
+
+  - name: linbias_cosmo4_ggl03_wl1_lmin20_SSC
+    parent: linbias_cosmo4_ggl03_wl1_lmin20
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_lmin20_SSC
+    parent: nonlinbias_cosmo4_ggl01_wl1_lmin20
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_lmin20_SSC
+    parent: nonlinbias_cosmo4_ggl02_wl1_lmin20
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_lmin20_SSC
+    parent: nonlinbias_cosmo4_ggl03_wl1_lmin20
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_lmin20_SSC
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_lmin20_SSC
+    parent: nonlinbias_cosmo4_ggl05_wl1_lmin20
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_lmin20_SSC
+    parent: nonlinbias_cosmo4_ggl06_wl1_lmin20
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_lmin20_SSC
+    parent: nonlinbias_cosmo4_ggl07_wl1_lmin20
+    components:
+    - SSC
+
+  - name: linbias_cosmo4_ggl02_wl1_lmin20_SSC_w0wa
+    parent: linbias_cosmo4_ggl02_wl1_lmin20_SSC
+    components:
+    - w0wa
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_lmin20_SSC_w0wa
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20_SSC
+    components:
+    - w0wa
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_lmin20_SSC_w0wa_SDV
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20_SSC_w0wa
+    components:
+    - remove_namaster_scale_cut
+    - kmaxwl_10_lmin100_cosmosis
+    - kmaxggl_04_lmin20_cosmosis
+    - SDV_SSC
+
+  - name: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_ssc
+    parent: nonlinbias_cosmo4_ggl01_wl1_nonlocfree_largepriors
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_ssc
+    parent: nonlinbias_cosmo4_ggl02_wl1_nonlocfree_largepriors
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_ssc
+    parent: nonlinbias_cosmo4_ggl03_wl1_nonlocfree_largepriors
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_ssc
+    parent: nonlinbias_cosmo4_ggl04_wl1_nonlocfree_largepriors
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_ssc
+    parent: nonlinbias_cosmo4_ggl05_wl1_nonlocfree_largepriors
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_ssc
+    parent: nonlinbias_cosmo4_ggl06_wl1_nonlocfree_largepriors
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_ssc
+    parent: nonlinbias_cosmo4_ggl07_wl1_nonlocfree_largepriors
+    components:
+    - SSC
+
+  - name: nonlinbias_cosmo4_ggl04_wl1_lmin20_nonlocfree_SSC_w0wa
+    parent: nonlinbias_cosmo4_ggl04_wl1_lmin20_SSC_w0wa
+    components:
+    - nonlocal_bias_largepriors
+
+  - name: WLonly_SDV
+    parent: linbias_cosmo4_ggl01_wl1_base
+    components:
+    - WLSDV_WLonly
+    - kmaxwl_10_lmin100
+
+components:
+  nlbias:
+      params:
+      - del pk_to_cl_gg.lingal-lingal
+      - pk_to_cl_gg.nlgal-nlgal = lens-lens
+      - pk_to_cl_gg.do_exact = nlgal-nlgal
+      - pk_to_cl_gg.auto_only = nlgal-nlgal
+
+      - del pk_to_cl.lingal-shear
+      - pk_to_cl.nlgal-shear = lens-source
+
+      values:
+      - del bias_lens
+      - bias_lens.b1e_bin1 = 0.8 1.1418484892069019 4.0
+      - bias_lens.b1e_bin2 = 0.8 1.202363254605501 4.0
+      - bias_lens.b1e_bin3 = 0.8 1.3215102596888784 4.0
+      - bias_lens.b1e_bin4 = 0.8 1.4050646860870448 4.0
+      - bias_lens.b1e_bin5 = 0.8 1.5182080164237202 4.0
+      - bias_lens.b1e_bin6 = 0.8 1.904110018260684 4.0
+      - bias_lens.b2e_bin1 = -2.0 -0.053944119423317005 4.0
+      - bias_lens.b2e_bin2 = -2.0 -0.026656428235724672 4.0
+      - bias_lens.b2e_bin3 = -2.0 -0.0346630324488868 4.0
+      - bias_lens.b2e_bin4 = -2.0 0.14354618372332117 4.0
+      - bias_lens.b2e_bin5 = -2.0 0.02980052280624257 4.0
+      - bias_lens.b2e_bin6 = -2.0 0.3788880999101143 10.0
+
+  fixed_cosmo:
+      values:
+      - cosmological_parameters.ommh2 = 0.1431991
+      - cosmological_parameters.h0 = 0.67
+      - cosmological_parameters.A_s_1e9 = 2.1
+
+  sublowk:
+      params:
+      - pk_to_cl_gg.sublowk = True
+      values:
+      - non_poisson_shot_noise.alpha_P_1 = -5. 0. 15.
+      - non_poisson_shot_noise.alpha_P_2 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_3 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_4 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_5 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_6 = -5. 0. 5.
+
+      - non_poisson_shot_noise.nbar_1 = 19917564.3762
+      - non_poisson_shot_noise.nbar_2 = 19917564.3762
+      - non_poisson_shot_noise.nbar_3 = 19917564.3762
+      - non_poisson_shot_noise.nbar_4 = 19917564.3762
+      - non_poisson_shot_noise.nbar_5 = 19917564.3762
+      - non_poisson_shot_noise.nbar_6 = 19917564.3762
+
+  shot_noise_bias_nosublowk:
+      params:
+      - pk_to_cl_gg.sublowk = False
+      - pk_to_cl_gg.shot_noise_bias = True
+      values:
+      - non_poisson_shot_noise.alpha_P_1 = -5. 0. 15.
+      - non_poisson_shot_noise.alpha_P_2 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_3 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_4 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_5 = -5. 0. 5.
+      - non_poisson_shot_noise.alpha_P_6 = -5. 0. 5.
+
+      - non_poisson_shot_noise.nbar_1 = 19917564.3762
+      - non_poisson_shot_noise.nbar_2 = 19917564.3762
+      - non_poisson_shot_noise.nbar_3 = 19917564.3762
+      - non_poisson_shot_noise.nbar_4 = 19917564.3762
+      - non_poisson_shot_noise.nbar_5 = 19917564.3762
+      - non_poisson_shot_noise.nbar_6 = 19917564.3762
+
+  cut_last_bin:
+      params:
+      - 2pt_like.cut_cellgc = 6,6
+      - 2pt_like.cut_cellggl = 1,6 6,1 2,6 6,2 3,6 6,3 4,6 6,4 5,6 6,5 6,6
+      - 2pt_like.cut_cellwl = 1,6 2,6 3,6 4,6 5,6 6,6
+      values:
+      - bias_lens.b1E_bin1 = 0.8 1.15178139 4.0
+      - bias_lens.b1E_bin2 = 0.8 1.18136942 4.0
+      - bias_lens.b1E_bin3 = 0.8 1.31831062 4.0
+      - bias_lens.b1E_bin4 = 0.8 1.43597962 4.0
+      - bias_lens.b1E_bin5 = 0.8 1.51759222 4.0
+      - bias_lens.b1E_bin6 = 1.87908698
+      - bias_lens.b2E_bin1 = -2.0 -0.6954726082848126 4.0
+      - bias_lens.b2E_bin2 = -2.0 -0.7002788998478784 4.0
+      - bias_lens.b2E_bin3 = -2.0 -0.7048386716904351 4.0
+      - bias_lens.b2E_bin4 = -2.0 -0.6911231609585888 4.0
+      - bias_lens.b2E_bin5 = -2.0 -0.6687575443193856 4.0
+      - bias_lens.b2E_bin6 = -0.3850319852224553
+
+  shapenoise_DV:
+      params:
+      - 2pt_like.data_file = %(HOME)s/data_3x2/measurement/FS2_30deg_3x2_6EP_noIA-nomag-nored-nowh_sharpcut_shapenoise/FS2_30deg_3x2_6EP_noIA-nomag-nored-nowh_sharpcut_shapenoise_Cls_NS1024_LBINlog_LMIN10_LMAX1500_NELL32.fits
+
+  SSC:
+      params:
+      - 2pt_like.data_file = %(HOME)s/data_3x2/measurement/FS2_30deg_3x2_6EP_noIA-nomag-nored-nowh_sharpcut_shapenoise_SSC_SB_spin0_NKA_Cls_NS1024_LBINlog_LMIN10_LMAX1500_NELL32.fits
+
+  w0wa:
+      params:
+      - camb.use_ppf_w = True
+      values:
+      - cosmological_parameters.w = -2.0 -1.0 -0.333
+      - cosmological_parameters.wa = -3.0 0.0 3.0
+
+  SDV:
+      params:
+      - 2pt_like.data_file = %(HOME)s/data_3x2/SDV/30deg_6EP_3x2_nonlinbias_coupled_SDV_bfnl3.fits
+      - 2pt_like.data_sets = galaxy_cl galaxy_shear_cl shear_cl
+
+  SDV_SSC:
+      params:
+      - 2pt_like.data_file = %(HOME)s/data_3x2/SDV/30deg_6EP_3x2_nonlinbias_coupled_SDV_bfnl3_SSC.fits
+      - 2pt_like.data_sets = galaxy_cl galaxy_shear_cl shear_cl
+
+  zdep_SDV:
+      params:
+      - 2pt_like.data_file = %(HOME)s/data_3x2/SDV/30deg_6EP_3x2_linbias_coupled_zdep_poly3_subbins_SDV.fits
+      - 2pt_like.data_sets = galaxy_cl galaxy_shear_cl shear_cl
+
+  heracles_mm:
+      params:
+      - pk_to_cl.mask_convolution = coupled_heracles
+      - pk_to_cl.mm_heracles_file = %(HOME)s/data_3x2/mixmat/mixmat_heracles_binned_30degcone.npy
+      - pk_to_cl.file = /gpfs/home/ice/ice398488/cosmosis-pcl-library_hermm/cosmosis-pcl-library/structure/projection/project_2d.py
+      - pk_to_cl_gg.mask_convolution = coupled_heracles
+      - pk_to_cl_gg.mm_heracles_file = %(HOME)s/data_3x2/mixmat/mixmat_heracles_binned_30degcone.npy
+      - pk_to_cl_gg.file = /gpfs/home/ice/ice398488/cosmosis-pcl-library_hermm/cosmosis-pcl-library/structure/projection/project_2d.py
+
+  WLSDV:
+      params:
+      - 2pt_like.data_file = %(HOME)s/data_3x2/measurement/FS2_30deg_3x2_6EP_noIA-nomag-nored-nowh_sharpcut_shapenoise_WLSDV_Cls_NS1024_LBINlog_LMIN10_LMAX1500_NELL32.fits
+
+  WLSDV_WLonly:
+      params:
+      - pipeline.modules =  consistency bbn_consistency camb load_nz_source pk_to_cl 2pt_like
+      - 2pt_like.data_file = %(HOME)s/data_3x2/measurement/FS2_30deg_3x2_6EP_noIA-nomag-nored-nowh_sharpcut_shapenoise_WLSDV_Cls_NS1024_LBINlog_LMIN10_LMAX1500_NELL32.fits
+      - 2pt_like.data_sets = cellWL
+      - del pk_to_cl.lingal-shear
+      values:
+      - del bias_lens
+
+
+
+  nonlocal_bias:
+      values:
+      - bias_lens.bsE_bin1 = -5 0.1 5
+      - bias_lens.bsE_bin2 = -5 0.1 5
+      - bias_lens.bsE_bin3 = -5 0.1 5
+      - bias_lens.bsE_bin4 = -5 0.1 5
+      - bias_lens.bsE_bin5 = -5 0.1 5
+      - bias_lens.bsE_bin6 = -5 0.1 5
+      - bias_lens.b3nlE_bin1 = -5 0.1 5
+      - bias_lens.b3nlE_bin2 = -5 0.1 5
+      - bias_lens.b3nlE_bin3 = -5 0.1 5
+      - bias_lens.b3nlE_bin4 = -5 0.1 5
+      - bias_lens.b3nlE_bin5 = -5 0.1 5
+      - bias_lens.b3nlE_bin6 = -5 0.1 5
+
+  nonlocal_bias_largepriors:
+      values:
+      - bias_lens.bsE_bin1 =-10 0.1 10
+      - bias_lens.bsE_bin2 =-10 0.1 10
+      - bias_lens.bsE_bin3 =-10 0.1 10
+      - bias_lens.bsE_bin4 =-10 0.1 10
+      - bias_lens.bsE_bin5 = -10 0.1 10
+      - bias_lens.bsE_bin6 = -10 0.1 10
+      - bias_lens.b3nlE_bin1 =-10 0.1 10
+      - bias_lens.b3nlE_bin2 = -10 0.1 10
+      - bias_lens.b3nlE_bin3 = -10 0.1 10
+      - bias_lens.b3nlE_bin4 = -10 0.1 10
+      - bias_lens.b3nlE_bin5 = -10 0.1 10
+      - bias_lens.b3nlE_bin6 = -10 0.1 10
+
+  remove_namaster_scale_cut:
+      params:
+      - del 2pt_like.angle_range_cellgc_1_1
+      - del 2pt_like.angle_range_cellgc_2_2
+      - del 2pt_like.angle_range_cellgc_3_3
+      - del 2pt_like.angle_range_cellgc_4_4
+      - del 2pt_like.angle_range_cellgc_5_5
+      - del 2pt_like.angle_range_cellgc_6_6
+      - del 2pt_like.angle_range_cellggl_1_1
+      - del 2pt_like.angle_range_cellggl_1_2
+      - del 2pt_like.angle_range_cellggl_1_3
+      - del 2pt_like.angle_range_cellggl_1_4
+      - del 2pt_like.angle_range_cellggl_1_5
+      - del 2pt_like.angle_range_cellggl_1_6
+      - del 2pt_like.angle_range_cellggl_2_1
+      - del 2pt_like.angle_range_cellggl_2_2
+      - del 2pt_like.angle_range_cellggl_2_3
+      - del 2pt_like.angle_range_cellggl_2_4
+      - del 2pt_like.angle_range_cellggl_2_5
+      - del 2pt_like.angle_range_cellggl_2_6
+      - del 2pt_like.angle_range_cellggl_3_1
+      - del 2pt_like.angle_range_cellggl_3_2
+      - del 2pt_like.angle_range_cellggl_3_3
+      - del 2pt_like.angle_range_cellggl_3_4
+      - del 2pt_like.angle_range_cellggl_3_5
+      - del 2pt_like.angle_range_cellggl_3_6
+      - del 2pt_like.angle_range_cellggl_4_1
+      - del 2pt_like.angle_range_cellggl_4_2
+      - del 2pt_like.angle_range_cellggl_4_3
+      - del 2pt_like.angle_range_cellggl_4_4
+      - del 2pt_like.angle_range_cellggl_4_5
+      - del 2pt_like.angle_range_cellggl_4_6
+      - del 2pt_like.angle_range_cellggl_5_1
+      - del 2pt_like.angle_range_cellggl_5_2
+      - del 2pt_like.angle_range_cellggl_5_3
+      - del 2pt_like.angle_range_cellggl_5_4
+      - del 2pt_like.angle_range_cellggl_5_5
+      - del 2pt_like.angle_range_cellggl_5_6
+      - del 2pt_like.angle_range_cellggl_6_1
+      - del 2pt_like.angle_range_cellggl_6_2
+      - del 2pt_like.angle_range_cellggl_6_3
+      - del 2pt_like.angle_range_cellggl_6_4
+      - del 2pt_like.angle_range_cellggl_6_5
+      - del 2pt_like.angle_range_cellggl_6_6
+      - del 2pt_like.angle_range_cellwl_1_1
+      - del 2pt_like.angle_range_cellwl_1_2
+      - del 2pt_like.angle_range_cellwl_1_3
+      - del 2pt_like.angle_range_cellwl_1_4
+      - del 2pt_like.angle_range_cellwl_1_5
+      - del 2pt_like.angle_range_cellwl_1_6
+      - del 2pt_like.angle_range_cellwl_2_2
+      - del 2pt_like.angle_range_cellwl_2_3
+      - del 2pt_like.angle_range_cellwl_2_4
+      - del 2pt_like.angle_range_cellwl_2_5
+      - del 2pt_like.angle_range_cellwl_2_6
+      - del 2pt_like.angle_range_cellwl_3_3
+      - del 2pt_like.angle_range_cellwl_3_4
+      - del 2pt_like.angle_range_cellwl_3_5
+      - del 2pt_like.angle_range_cellwl_3_6
+      - del 2pt_like.angle_range_cellwl_4_4
+      - del 2pt_like.angle_range_cellwl_4_5
+      - del 2pt_like.angle_range_cellwl_4_6
+      - del 2pt_like.angle_range_cellwl_5_5
+      - del 2pt_like.angle_range_cellwl_5_6
+      - del 2pt_like.angle_range_cellwl_6_6
+
+  kmaxggl_01:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 59.80013649464732
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 97.03311249502113
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 130.33140969218402
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 159.55693708045416
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 189.72529819427362
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 231.62021699160047
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 49.178526362925425
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 76.31094285334943
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 111.07838414143458
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 154.21561789900937
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 183.73445492113117
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 225.10197531537693
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 53.556466901471055
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 82.59411150245177
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 116.47136353692926
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 148.87429871756456
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 177.74361164798873
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 218.5837336391534
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 54.043457037025384
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 87.07604981479442
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 125.61407472219163
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 153.1412353703325
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 177.74361164798873
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 172.9560419055886
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 54.396026246420625
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 86.10747356529251
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 124.16121034793876
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 155.87265766681062
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 181.24181552190814
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 218.5837336391534
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 52.53247542531195
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 87.97620494640525
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 123.41993446749854
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 158.86366398859184
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 180.1299017012478
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 222.66237712655976
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 50.96224290418482
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 83.73203722753267
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 124.69428013171748
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 157.46407445506534
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 182.04142019757623
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 223.00366310176105
+
+  kmaxggl_02:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 121.55041858358513
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 191.96829998672297
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 268.6049215873659
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 321.2423427011353
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 376.90071566625676
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 459.8593340978835
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 100.68557908877627
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 152.9750928467109
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 221.58584493511754
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 312.3497043382458
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 366.70902911997183
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 448.61285074543645
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 104.67057840392282
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 167.78429733987136
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 238.78723114281348
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 294.5644276124666
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 356.5173425736869
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 437.36636739298933
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 111.4295068518198
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 166.75469240735788
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 249.74247074066497
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 305.06765629620304
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 346.32565602740203
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 336.1480172209655
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 108.05121034793875
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 173.41868391323123
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 249.6807364060725
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 315.048209971365
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 358.62652568156
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 437.36636739298933
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 109.09993446749853
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 171.0373935096851
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 257.74983616874636
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 319.6872952109329
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 369.2372624446822
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 443.56221329530604
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 112.16428013171748
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 170.54386877841318
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 258.1132517484567
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 316.4928403951524
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 374.87242904184814
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 447.8469148502178
+
+  kmaxggl_03:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 182.26073707109558
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 293.3056571200965
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 400.951689870235
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 482.8703866847061
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 571.308662957667
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 696.913176232837
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 148.95048445091962
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 222.47924284007237
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 324.9333057288004
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 457.9824715960373
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 556.9161331382396
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 680.9384512041664
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 163.1435122068649
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 250.6540906107877
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 360.0423136156912
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 445.538514051703
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 528.1310734993849
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 633.0142761181546
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 165.23555666661423
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 255.78963138880584
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 372.2162988887665
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 462.77037361095813
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 528.1310734993849
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 505.21647588878955
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 164.46868391323125
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 257.14989426116995
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 380.724841391755
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 473.4060517396937
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 550.6403936963093
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 664.9637261754958
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 169.17613941390377
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 257.6073279771836
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 381.41099196577545
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 469.8421805290553
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 558.2733690923352
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 664.390795368271
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 156.9814201975762
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 261.96814891013065
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 387.952223365196
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 471.9416063352395
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 555.9309893052831
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 681.9150637603484
+
+  kmaxggl_04:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 239.39105555860598
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 391.0630142534701
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 537.554970928479
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 649.8110690311665
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 753.7349237027927
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 920.9305350153436
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 195.42538981306302
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 301.40112854677125
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 426.4907665224834
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 617.8205155796082
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 735.1415506102228
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 900.2275683104494
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 205.8380162758199
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 331.7338838817041
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 471.61818122157547
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 585.8299621280498
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 716.548177517653
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 776.0097680810844
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 209.82074222215226
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 343.03457037025373
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 492.90012703686796
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 609.4622266664568
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 697.9548044250832
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 651.7919678517194
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 209.99157855097502
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 349.9856835366575
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 509.9789463774375
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 629.9738935080226
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 729.96968278351
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 879.5246016055553
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 216.8648525518717
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 354.7747542531195
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 515.669639571242
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 630.5945576556151
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 745.5194757399883
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 906.4143610581107
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 229.1983545867828
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 338.79753188017423
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 503.19629782026135
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 640.1952694370005
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 749.794446730392
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 914.193212670479
+
+  kmaxggl_05:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 302.641410444689
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 484.6759374585093
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 669.3449955990354
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 811.4104321961821
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 944.5628709942031
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 1154.4043771502973
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 246.15600044779146
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 376.1785803251357
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 534.094740091541
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 772.3172403817341
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 921.7686546284908
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 1128.9731687691794
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 265.5705575122588
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 401.87485485213017
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 589.2932636944533
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 733.2240485672862
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 876.1802218970663
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 849.2298765768846
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 274.7730884258312
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 417.34321296281723
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 621.0148194442259
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 763.5849439812118
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 876.1802218970663
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 823.7986681957669
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 280.0659205075906
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 427.3746044208218
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 623.7861829717968
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 771.0948668850281
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 918.4035507982593
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 1103.5419603880619
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 264.5535656898396
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 434.2559428163994
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 632.2420494640525
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 773.6606970695188
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 915.0793446749854
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 1113.0654513226384
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 280.4179432334785
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 449.4291577544026
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 618.4403722753267
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 787.4515867962508
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 922.66055841299
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 1125.474015838099
+
+  kmaxggl_06:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 361.04174713148575
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 582.997728520217
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 787.2519947188425
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 980.1124337240872
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 1143.7925048318982
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 1367.1752525803568
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 286.5852005373497
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 439.7482963901628
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 627.8156881098491
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 933.9166035467497
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 1089.8023855541887
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 1337.0158025230155
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 311.31466901471055
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 492.10347042353686
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 713.0675610343246
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 887.7207733694122
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 1062.807325915334
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 1005.2618518922616
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 323.0737061109975
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 515.7344483331498
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 732.4777833330711
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 925.1385255552234
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 1035.8122662764792
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 975.1024018349203
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 330.1411046091087
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 504.7635253049862
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 766.6971563488024
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 941.3195770446799
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 1086.8382609579112
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 1306.8563524656743
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 312.2422788278075
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 513.7371313796792
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 748.8144593568628
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 950.3093119087346
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 1118.2216890352943
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 1353.2990170124779
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 331.63753188017415
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 532.660989305283
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 773.8891382154136
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 934.7079041555007
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 1095.5266700955879
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 1336.7548190057184
+
+  kmaxggl_07:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 422.5021020175687
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 667.7573499402533
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 928.1117885524611
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 1129.2678393447684
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 1320.2279223038813
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 1614.8338197439807
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 343.6993690809558
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 521.5890499535303
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 721.5366361281574
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 1075.9693708045413
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 1289.0320193918842
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 1579.946128010416
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 357.0587805171623
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 565.2940488274597
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 819.8038212067121
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 1022.6709022643143
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 1226.6402135678898
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 1161.2938272076385
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 371.3743237961637
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 593.7585230553414
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 871.7387721293134
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 1094.1229713884911
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 1226.6402135678898
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 1126.4061354740736
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 380.2162887106268
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 582.1524461891506
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 885.0566824069363
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 1086.99283988546
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 1255.272971117563
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 1545.0584362768511
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 359.93099196577543
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 593.218319942959
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 865.3868692496733
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 1098.674197226857
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 1293.0803038745098
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 1565.2488531812241
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 382.8571205268699
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 615.8928208561636
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 895.535661251316
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 1081.964221514751
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 1268.392781778186
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 1594.642762239197
+
+  kmaxggl_08:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 10. 472.9924023057929
+      - 2pt_like.angle_range_cellGC_2_2 = 10. 773.1424427869644
+      - 2pt_like.angle_range_cellGC_3_3 = 10. 1049.0420440599557
+      - 2pt_like.angle_range_cellGC_4_4 = 10. 1308.623798417008
+      - 2pt_like.angle_range_cellGC_5_5 = 10. 1532.0600859610042
+      - 2pt_like.angle_range_cellGC_6_6 = 10. 1832.3329368502639
+      - 2pt_like.angle_range_cellGGL_1_1 = 10. 386.2564218068067
+      - 2pt_like.angle_range_cellGGL_1_2 = 10. 587.5131999468919
+      - 2pt_like.angle_range_cellGGL_1_3 = 10. 841.2336352479646
+      - 2pt_like.angle_range_cellGGL_1_4 = 10. 1218.022138062333
+      - 2pt_like.angle_range_cellGGL_1_5 = 10. 1461.266593590725
+      - 2pt_like.angle_range_cellGGL_1_6 = 10. 1792.7170034404755
+      - 2pt_like.angle_range_cellGGL_2_1 = 10. 428.98975148758836
+      - 2pt_like.angle_range_cellGGL_2_2 = 10. 664.6714866993568
+      - 2pt_like.angle_range_cellGGL_2_3 = 10. 952.7269408470738
+      - 2pt_like.angle_range_cellGGL_2_4 = 10. 1157.6210311592163
+      - 2pt_like.angle_range_cellGGL_2_5 = 10. 1425.8698474055855
+      - 2pt_like.angle_range_cellGGL_2_6 = 10. 1634.2532698013222
+      - 2pt_like.angle_range_cellGGL_3_1 = 10. 419.67494148132994
+      - 2pt_like.angle_range_cellGGL_3_2 = 10. 671.7825977775329
+      - 2pt_like.angle_range_cellGGL_3_3 = 10. 986.9171681477867
+      - 2pt_like.angle_range_cellGGL_3_4 = 10. 1239.0248244439897
+      - 2pt_like.angle_range_cellGGL_3_5 = 10. 1390.4731012204456
+      - 2pt_like.angle_range_cellGGL_3_6 = 10. 1317.3258025230155
+      - 2pt_like.angle_range_cellGGL_4_1 = 10. 430.291472812145
+      - 2pt_like.angle_range_cellGGL_4_2 = 10. 697.74968278351
+      - 2pt_like.angle_range_cellGGL_4_3 = 10. 1003.4162084650701
+      - 2pt_like.angle_range_cellGGL_4_4 = 10. 1270.874418436435
+      - 2pt_like.angle_range_cellGGL_4_5 = 10. 1461.9159969874102
+      - 2pt_like.angle_range_cellGGL_4_6 = 10. 1753.1010700306872
+      - 2pt_like.angle_range_cellGGL_5_1 = 10. 407.6197051037434
+      - 2pt_like.angle_range_cellGGL_5_2 = 10. 672.699508506239
+      - 2pt_like.angle_range_cellGGL_5_3 = 10. 1026.1392463762331
+      - 2pt_like.angle_range_cellGGL_5_4 = 10. 1247.0390825449795
+      - 2pt_like.angle_range_cellGGL_5_5 = 10. 1467.9389187137258
+      - 2pt_like.angle_range_cellGGL_5_6 = 10. 1777.1986893499707
+      - 2pt_like.angle_range_cellGGL_6_1 = 10. 434.07670917356563
+      - 2pt_like.angle_range_cellGGL_6_2 = 10. 699.1246524070441
+      - 2pt_like.angle_range_cellGGL_6_3 = 10. 1017.1821842872184
+      - 2pt_like.angle_range_cellGGL_6_4 = 10. 1282.230127520697
+      - 2pt_like.angle_range_cellGGL_6_5 = 10. 1494.2684821074797
+      - 2pt_like.angle_range_cellGGL_6_6 = 10. 1812.3260139876538
+
+  kmaxggl_01_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 59.80013649464732
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 97.03311249502113
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 130.33140969218402
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 159.55693708045416
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 189.72529819427362
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 231.62021699160047
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 49.178526362925425
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 76.31094285334943
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 111.07838414143458
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 154.21561789900937
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 183.73445492113117
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 225.10197531537693
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 53.556466901471055
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 82.59411150245177
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 116.47136353692926
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 148.87429871756456
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 177.74361164798873
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 218.5837336391534
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 54.043457037025384
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 87.07604981479442
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 125.61407472219163
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 153.1412353703325
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 177.74361164798873
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 172.9560419055886
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 54.396026246420625
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 86.10747356529251
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 124.16121034793876
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 155.87265766681062
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 181.24181552190814
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 218.5837336391534
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 52.53247542531195
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 87.97620494640525
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 123.41993446749854
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 158.86366398859184
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 180.1299017012478
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 222.66237712655976
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 50.96224290418482
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 83.73203722753267
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 124.69428013171748
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 157.46407445506534
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 182.04142019757623
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 223.00366310176105
+
+  kmaxggl_02_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 121.55041858358513
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 191.96829998672297
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 268.6049215873659
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 321.2423427011353
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 376.90071566625676
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 459.8593340978835
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 100.68557908877627
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 152.9750928467109
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 221.58584493511754
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 312.3497043382458
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 366.70902911997183
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 448.61285074543645
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 104.67057840392282
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 167.78429733987136
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 238.78723114281348
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 294.5644276124666
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 356.5173425736869
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 437.36636739298933
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 111.4295068518198
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 166.75469240735788
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 249.74247074066497
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 305.06765629620304
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 346.32565602740203
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 336.1480172209655
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 108.05121034793875
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 173.41868391323123
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 249.6807364060725
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 315.048209971365
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 358.62652568156
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 437.36636739298933
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 109.09993446749853
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 171.0373935096851
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 257.74983616874636
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 319.6872952109329
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 369.2372624446822
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 443.56221329530604
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 112.16428013171748
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 170.54386877841318
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 258.1132517484567
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 316.4928403951524
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 374.87242904184814
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 447.8469148502178
+
+  kmaxggl_03_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 182.26073707109558
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 293.3056571200965
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 400.951689870235
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 482.8703866847061
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 571.308662957667
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 696.913176232837
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 148.95048445091962
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 222.47924284007237
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 324.9333057288004
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 457.9824715960373
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 556.9161331382396
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 680.9384512041664
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 163.1435122068649
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 250.6540906107877
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 360.0423136156912
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 445.538514051703
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 528.1310734993849
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 633.0142761181546
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 165.23555666661423
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 255.78963138880584
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 372.2162988887665
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 462.77037361095813
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 528.1310734993849
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 505.21647588878955
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 164.46868391323125
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 257.14989426116995
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 380.724841391755
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 473.4060517396937
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 550.6403936963093
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 664.9637261754958
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 169.17613941390377
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 257.6073279771836
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 381.41099196577545
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 469.8421805290553
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 558.2733690923352
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 664.390795368271
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 156.9814201975762
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 261.96814891013065
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 387.952223365196
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 471.9416063352395
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 555.9309893052831
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 681.9150637603484
+
+  kmaxggl_04_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 239.39105555860598
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 391.0630142534701
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 537.554970928479
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 649.8110690311665
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 753.7349237027927
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 920.9305350153436
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 195.42538981306302
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 301.40112854677125
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 426.4907665224834
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 617.8205155796082
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 735.1415506102228
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 900.2275683104494
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 205.8380162758199
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 331.7338838817041
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 471.61818122157547
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 585.8299621280498
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 716.548177517653
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 776.0097680810844
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 209.82074222215226
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 343.03457037025373
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 492.90012703686796
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 609.4622266664568
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 697.9548044250832
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 651.7919678517194
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 209.99157855097502
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 349.9856835366575
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 509.9789463774375
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 629.9738935080226
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 729.96968278351
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 879.5246016055553
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 216.8648525518717
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 354.7747542531195
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 515.669639571242
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 630.5945576556151
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 745.5194757399883
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 906.4143610581107
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 229.1983545867828
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 338.79753188017423
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 503.19629782026135
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 640.1952694370005
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 749.794446730392
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 914.193212670479
+
+  kmaxggl_05_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 302.641410444689
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 484.6759374585093
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 669.3449955990354
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 811.4104321961821
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 944.5628709942031
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 1154.4043771502973
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 246.15600044779146
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 376.1785803251357
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 534.094740091541
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 772.3172403817341
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 921.7686546284908
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 1128.9731687691794
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 265.5705575122588
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 401.87485485213017
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 589.2932636944533
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 733.2240485672862
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 876.1802218970663
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 849.2298765768846
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 274.7730884258312
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 417.34321296281723
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 621.0148194442259
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 763.5849439812118
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 876.1802218970663
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 823.7986681957669
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 280.0659205075906
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 427.3746044208218
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 623.7861829717968
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 771.0948668850281
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 918.4035507982593
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 1103.5419603880619
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 264.5535656898396
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 434.2559428163994
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 632.2420494640525
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 773.6606970695188
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 915.0793446749854
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 1113.0654513226384
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 280.4179432334785
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 449.4291577544026
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 618.4403722753267
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 787.4515867962508
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 922.66055841299
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 1125.474015838099
+
+  kmaxggl_06_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 361.04174713148575
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 582.997728520217
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 787.2519947188425
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 980.1124337240872
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 1143.7925048318982
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 1367.1752525803568
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 286.5852005373497
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 439.7482963901628
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 627.8156881098491
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 933.9166035467497
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 1089.8023855541887
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 1337.0158025230155
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 311.31466901471055
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 492.10347042353686
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 713.0675610343246
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 887.7207733694122
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 1062.807325915334
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 1005.2618518922616
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 323.0737061109975
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 515.7344483331498
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 732.4777833330711
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 925.1385255552234
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 1035.8122662764792
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 975.1024018349203
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 330.1411046091087
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 504.7635253049862
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 766.6971563488024
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 941.3195770446799
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 1086.8382609579112
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 1306.8563524656743
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 312.2422788278075
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 513.7371313796792
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 748.8144593568628
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 950.3093119087346
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 1118.2216890352943
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 1353.2990170124779
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 331.63753188017415
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 532.660989305283
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 773.8891382154136
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 934.7079041555007
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 1095.5266700955879
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 1336.7548190057184
+
+  kmaxggl_07_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 422.5021020175687
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 667.7573499402533
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 928.1117885524611
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 1129.2678393447684
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 1320.2279223038813
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 1614.8338197439807
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 343.6993690809558
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 521.5890499535303
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 721.5366361281574
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 1075.9693708045413
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 1289.0320193918842
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 1579.946128010416
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 357.0587805171623
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 565.2940488274597
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 819.8038212067121
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 1022.6709022643143
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 1226.6402135678898
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 1161.2938272076385
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 371.3743237961637
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 593.7585230553414
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 871.7387721293134
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 1094.1229713884911
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 1226.6402135678898
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 1126.4061354740736
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 380.2162887106268
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 582.1524461891506
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 885.0566824069363
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 1086.99283988546
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 1255.272971117563
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 1545.0584362768511
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 359.93099196577543
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 593.218319942959
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 865.3868692496733
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 1098.674197226857
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 1293.0803038745098
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 1565.2488531812241
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 382.8571205268699
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 615.8928208561636
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 895.535661251316
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 1081.964221514751
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 1268.392781778186
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 1594.642762239197
+
+  kmaxggl_08_lmin20:
+      params:
+      - 2pt_like.angle_range_cellGC_1_1 = 20. 472.9924023057929
+      - 2pt_like.angle_range_cellGC_2_2 = 20. 773.1424427869644
+      - 2pt_like.angle_range_cellGC_3_3 = 20. 1049.0420440599557
+      - 2pt_like.angle_range_cellGC_4_4 = 20. 1308.623798417008
+      - 2pt_like.angle_range_cellGC_5_5 = 20. 1532.0600859610042
+      - 2pt_like.angle_range_cellGC_6_6 = 20. 1832.3329368502639
+      - 2pt_like.angle_range_cellGGL_1_1 = 20. 386.2564218068067
+      - 2pt_like.angle_range_cellGGL_1_2 = 20. 587.5131999468919
+      - 2pt_like.angle_range_cellGGL_1_3 = 20. 841.2336352479646
+      - 2pt_like.angle_range_cellGGL_1_4 = 20. 1218.022138062333
+      - 2pt_like.angle_range_cellGGL_1_5 = 20. 1461.266593590725
+      - 2pt_like.angle_range_cellGGL_1_6 = 20. 1792.7170034404755
+      - 2pt_like.angle_range_cellGGL_2_1 = 20. 428.98975148758836
+      - 2pt_like.angle_range_cellGGL_2_2 = 20. 664.6714866993568
+      - 2pt_like.angle_range_cellGGL_2_3 = 20. 952.7269408470738
+      - 2pt_like.angle_range_cellGGL_2_4 = 20. 1157.6210311592163
+      - 2pt_like.angle_range_cellGGL_2_5 = 20. 1425.8698474055855
+      - 2pt_like.angle_range_cellGGL_2_6 = 20. 1634.2532698013222
+      - 2pt_like.angle_range_cellGGL_3_1 = 20. 419.67494148132994
+      - 2pt_like.angle_range_cellGGL_3_2 = 20. 671.7825977775329
+      - 2pt_like.angle_range_cellGGL_3_3 = 20. 986.9171681477867
+      - 2pt_like.angle_range_cellGGL_3_4 = 20. 1239.0248244439897
+      - 2pt_like.angle_range_cellGGL_3_5 = 20. 1390.4731012204456
+      - 2pt_like.angle_range_cellGGL_3_6 = 20. 1317.3258025230155
+      - 2pt_like.angle_range_cellGGL_4_1 = 20. 430.291472812145
+      - 2pt_like.angle_range_cellGGL_4_2 = 20. 697.74968278351
+      - 2pt_like.angle_range_cellGGL_4_3 = 20. 1003.4162084650701
+      - 2pt_like.angle_range_cellGGL_4_4 = 20. 1270.874418436435
+      - 2pt_like.angle_range_cellGGL_4_5 = 20. 1461.9159969874102
+      - 2pt_like.angle_range_cellGGL_4_6 = 20. 1753.1010700306872
+      - 2pt_like.angle_range_cellGGL_5_1 = 20. 407.6197051037434
+      - 2pt_like.angle_range_cellGGL_5_2 = 20. 672.699508506239
+      - 2pt_like.angle_range_cellGGL_5_3 = 20. 1026.1392463762331
+      - 2pt_like.angle_range_cellGGL_5_4 = 20. 1247.0390825449795
+      - 2pt_like.angle_range_cellGGL_5_5 = 20. 1467.9389187137258
+      - 2pt_like.angle_range_cellGGL_5_6 = 20. 1777.1986893499707
+      - 2pt_like.angle_range_cellGGL_6_1 = 20. 434.07670917356563
+      - 2pt_like.angle_range_cellGGL_6_2 = 20. 699.1246524070441
+      - 2pt_like.angle_range_cellGGL_6_3 = 20. 1017.1821842872184
+      - 2pt_like.angle_range_cellGGL_6_4 = 20. 1282.230127520697
+      - 2pt_like.angle_range_cellGGL_6_5 = 20. 1494.2684821074797
+      - 2pt_like.angle_range_cellGGL_6_6 = 20. 1812.3260139876538
+
+  kmaxggl_01_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_galaxy_cl_1_1 = 20. 59.80013649464732
+      - 2pt_like.angle_range_galaxy_cl_2_2 = 20. 97.03311249502113
+      - 2pt_like.angle_range_galaxy_cl_3_3 = 20. 130.33140969218402
+      - 2pt_like.angle_range_galaxy_cl_4_4 = 20. 159.55693708045416
+      - 2pt_like.angle_range_galaxy_cl_5_5 = 20. 189.72529819427362
+      - 2pt_like.angle_range_galaxy_cl_6_6 = 20. 231.62021699160047
+      - 2pt_like.angle_range_galaxy_shear_cl_1_1 = 20. 49.178526362925425
+      - 2pt_like.angle_range_galaxy_shear_cl_1_2 = 20. 76.31094285334943
+      - 2pt_like.angle_range_galaxy_shear_cl_1_3 = 20. 111.07838414143458
+      - 2pt_like.angle_range_galaxy_shear_cl_1_4 = 20. 154.21561789900937
+      - 2pt_like.angle_range_galaxy_shear_cl_1_5 = 20. 183.73445492113117
+      - 2pt_like.angle_range_galaxy_shear_cl_1_6 = 20. 225.10197531537693
+      - 2pt_like.angle_range_galaxy_shear_cl_2_1 = 20. 53.556466901471055
+      - 2pt_like.angle_range_galaxy_shear_cl_2_2 = 20. 82.59411150245177
+      - 2pt_like.angle_range_galaxy_shear_cl_2_3 = 20. 116.47136353692926
+      - 2pt_like.angle_range_galaxy_shear_cl_2_4 = 20. 148.87429871756456
+      - 2pt_like.angle_range_galaxy_shear_cl_2_5 = 20. 177.74361164798873
+      - 2pt_like.angle_range_galaxy_shear_cl_2_6 = 20. 218.5837336391534
+      - 2pt_like.angle_range_galaxy_shear_cl_3_1 = 20. 54.043457037025384
+      - 2pt_like.angle_range_galaxy_shear_cl_3_2 = 20. 87.07604981479442
+      - 2pt_like.angle_range_galaxy_shear_cl_3_3 = 20. 125.61407472219163
+      - 2pt_like.angle_range_galaxy_shear_cl_3_4 = 20. 153.1412353703325
+      - 2pt_like.angle_range_galaxy_shear_cl_3_5 = 20. 177.74361164798873
+      - 2pt_like.angle_range_galaxy_shear_cl_3_6 = 20. 172.9560419055886
+      - 2pt_like.angle_range_galaxy_shear_cl_4_1 = 20. 54.396026246420625
+      - 2pt_like.angle_range_galaxy_shear_cl_4_2 = 20. 86.10747356529251
+      - 2pt_like.angle_range_galaxy_shear_cl_4_3 = 20. 124.16121034793876
+      - 2pt_like.angle_range_galaxy_shear_cl_4_4 = 20. 155.87265766681062
+      - 2pt_like.angle_range_galaxy_shear_cl_4_5 = 20. 181.24181552190814
+      - 2pt_like.angle_range_galaxy_shear_cl_4_6 = 20. 218.5837336391534
+      - 2pt_like.angle_range_galaxy_shear_cl_5_1 = 20. 52.53247542531195
+      - 2pt_like.angle_range_galaxy_shear_cl_5_2 = 20. 87.97620494640525
+      - 2pt_like.angle_range_galaxy_shear_cl_5_3 = 20. 123.41993446749854
+      - 2pt_like.angle_range_galaxy_shear_cl_5_4 = 20. 158.86366398859184
+      - 2pt_like.angle_range_galaxy_shear_cl_5_5 = 20. 180.1299017012478
+      - 2pt_like.angle_range_galaxy_shear_cl_5_6 = 20. 222.66237712655976
+      - 2pt_like.angle_range_galaxy_shear_cl_6_1 = 20. 50.96224290418482
+      - 2pt_like.angle_range_galaxy_shear_cl_6_2 = 20. 83.73203722753267
+      - 2pt_like.angle_range_galaxy_shear_cl_6_3 = 20. 124.69428013171748
+      - 2pt_like.angle_range_galaxy_shear_cl_6_4 = 20. 157.46407445506534
+      - 2pt_like.angle_range_galaxy_shear_cl_6_5 = 20. 182.04142019757623
+      - 2pt_like.angle_range_galaxy_shear_cl_6_6 = 20. 223.00366310176105
+
+  kmaxggl_02_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_galaxy_cl_1_1 = 20. 121.55041858358513
+      - 2pt_like.angle_range_galaxy_cl_2_2 = 20. 191.96829998672297
+      - 2pt_like.angle_range_galaxy_cl_3_3 = 20. 268.6049215873659
+      - 2pt_like.angle_range_galaxy_cl_4_4 = 20. 321.2423427011353
+      - 2pt_like.angle_range_galaxy_cl_5_5 = 20. 376.90071566625676
+      - 2pt_like.angle_range_galaxy_cl_6_6 = 20. 459.8593340978835
+      - 2pt_like.angle_range_galaxy_shear_cl_1_1 = 20. 100.68557908877627
+      - 2pt_like.angle_range_galaxy_shear_cl_1_2 = 20. 152.9750928467109
+      - 2pt_like.angle_range_galaxy_shear_cl_1_3 = 20. 221.58584493511754
+      - 2pt_like.angle_range_galaxy_shear_cl_1_4 = 20. 312.3497043382458
+      - 2pt_like.angle_range_galaxy_shear_cl_1_5 = 20. 366.70902911997183
+      - 2pt_like.angle_range_galaxy_shear_cl_1_6 = 20. 448.61285074543645
+      - 2pt_like.angle_range_galaxy_shear_cl_2_1 = 20. 104.67057840392282
+      - 2pt_like.angle_range_galaxy_shear_cl_2_2 = 20. 167.78429733987136
+      - 2pt_like.angle_range_galaxy_shear_cl_2_3 = 20. 238.78723114281348
+      - 2pt_like.angle_range_galaxy_shear_cl_2_4 = 20. 294.5644276124666
+      - 2pt_like.angle_range_galaxy_shear_cl_2_5 = 20. 356.5173425736869
+      - 2pt_like.angle_range_galaxy_shear_cl_2_6 = 20. 437.36636739298933
+      - 2pt_like.angle_range_galaxy_shear_cl_3_1 = 20. 111.4295068518198
+      - 2pt_like.angle_range_galaxy_shear_cl_3_2 = 20. 166.75469240735788
+      - 2pt_like.angle_range_galaxy_shear_cl_3_3 = 20. 249.74247074066497
+      - 2pt_like.angle_range_galaxy_shear_cl_3_4 = 20. 305.06765629620304
+      - 2pt_like.angle_range_galaxy_shear_cl_3_5 = 20. 346.32565602740203
+      - 2pt_like.angle_range_galaxy_shear_cl_3_6 = 20. 336.1480172209655
+      - 2pt_like.angle_range_galaxy_shear_cl_4_1 = 20. 108.05121034793875
+      - 2pt_like.angle_range_galaxy_shear_cl_4_2 = 20. 173.41868391323123
+      - 2pt_like.angle_range_galaxy_shear_cl_4_3 = 20. 249.6807364060725
+      - 2pt_like.angle_range_galaxy_shear_cl_4_4 = 20. 315.048209971365
+      - 2pt_like.angle_range_galaxy_shear_cl_4_5 = 20. 358.62652568156
+      - 2pt_like.angle_range_galaxy_shear_cl_4_6 = 20. 437.36636739298933
+      - 2pt_like.angle_range_galaxy_shear_cl_5_1 = 20. 109.09993446749853
+      - 2pt_like.angle_range_galaxy_shear_cl_5_2 = 20. 171.0373935096851
+      - 2pt_like.angle_range_galaxy_shear_cl_5_3 = 20. 257.74983616874636
+      - 2pt_like.angle_range_galaxy_shear_cl_5_4 = 20. 319.6872952109329
+      - 2pt_like.angle_range_galaxy_shear_cl_5_5 = 20. 369.2372624446822
+      - 2pt_like.angle_range_galaxy_shear_cl_5_6 = 20. 443.56221329530604
+      - 2pt_like.angle_range_galaxy_shear_cl_6_1 = 20. 112.16428013171748
+      - 2pt_like.angle_range_galaxy_shear_cl_6_2 = 20. 170.54386877841318
+      - 2pt_like.angle_range_galaxy_shear_cl_6_3 = 20. 258.1132517484567
+      - 2pt_like.angle_range_galaxy_shear_cl_6_4 = 20. 316.4928403951524
+      - 2pt_like.angle_range_galaxy_shear_cl_6_5 = 20. 374.87242904184814
+      - 2pt_like.angle_range_galaxy_shear_cl_6_6 = 20. 447.8469148502178
+
+  kmaxggl_03_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_galaxy_cl_1_1 = 20. 182.26073707109558
+      - 2pt_like.angle_range_galaxy_cl_2_2 = 20. 293.3056571200965
+      - 2pt_like.angle_range_galaxy_cl_3_3 = 20. 400.951689870235
+      - 2pt_like.angle_range_galaxy_cl_4_4 = 20. 482.8703866847061
+      - 2pt_like.angle_range_galaxy_cl_5_5 = 20. 571.308662957667
+      - 2pt_like.angle_range_galaxy_cl_6_6 = 20. 696.913176232837
+      - 2pt_like.angle_range_galaxy_shear_cl_1_1 = 20. 148.95048445091962
+      - 2pt_like.angle_range_galaxy_shear_cl_1_2 = 20. 222.47924284007237
+      - 2pt_like.angle_range_galaxy_shear_cl_1_3 = 20. 324.9333057288004
+      - 2pt_like.angle_range_galaxy_shear_cl_1_4 = 20. 457.9824715960373
+      - 2pt_like.angle_range_galaxy_shear_cl_1_5 = 20. 556.9161331382396
+      - 2pt_like.angle_range_galaxy_shear_cl_1_6 = 20. 680.9384512041664
+      - 2pt_like.angle_range_galaxy_shear_cl_2_1 = 20. 163.1435122068649
+      - 2pt_like.angle_range_galaxy_shear_cl_2_2 = 20. 250.6540906107877
+      - 2pt_like.angle_range_galaxy_shear_cl_2_3 = 20. 360.0423136156912
+      - 2pt_like.angle_range_galaxy_shear_cl_2_4 = 20. 445.538514051703
+      - 2pt_like.angle_range_galaxy_shear_cl_2_5 = 20. 528.1310734993849
+      - 2pt_like.angle_range_galaxy_shear_cl_2_6 = 20. 633.0142761181546
+      - 2pt_like.angle_range_galaxy_shear_cl_3_1 = 20. 165.23555666661423
+      - 2pt_like.angle_range_galaxy_shear_cl_3_2 = 20. 255.78963138880584
+      - 2pt_like.angle_range_galaxy_shear_cl_3_3 = 20. 372.2162988887665
+      - 2pt_like.angle_range_galaxy_shear_cl_3_4 = 20. 462.77037361095813
+      - 2pt_like.angle_range_galaxy_shear_cl_3_5 = 20. 528.1310734993849
+      - 2pt_like.angle_range_galaxy_shear_cl_3_6 = 20. 505.21647588878955
+      - 2pt_like.angle_range_galaxy_shear_cl_4_1 = 20. 164.46868391323125
+      - 2pt_like.angle_range_galaxy_shear_cl_4_2 = 20. 257.14989426116995
+      - 2pt_like.angle_range_galaxy_shear_cl_4_3 = 20. 380.724841391755
+      - 2pt_like.angle_range_galaxy_shear_cl_4_4 = 20. 473.4060517396937
+      - 2pt_like.angle_range_galaxy_shear_cl_4_5 = 20. 550.6403936963093
+      - 2pt_like.angle_range_galaxy_shear_cl_4_6 = 20. 664.9637261754958
+      - 2pt_like.angle_range_galaxy_shear_cl_5_1 = 20. 169.17613941390377
+      - 2pt_like.angle_range_galaxy_shear_cl_5_2 = 20. 257.6073279771836
+      - 2pt_like.angle_range_galaxy_shear_cl_5_3 = 20. 381.41099196577545
+      - 2pt_like.angle_range_galaxy_shear_cl_5_4 = 20. 469.8421805290553
+      - 2pt_like.angle_range_galaxy_shear_cl_5_5 = 20. 558.2733690923352
+      - 2pt_like.angle_range_galaxy_shear_cl_5_6 = 20. 664.390795368271
+      - 2pt_like.angle_range_galaxy_shear_cl_6_1 = 20. 156.9814201975762
+      - 2pt_like.angle_range_galaxy_shear_cl_6_2 = 20. 261.96814891013065
+      - 2pt_like.angle_range_galaxy_shear_cl_6_3 = 20. 387.952223365196
+      - 2pt_like.angle_range_galaxy_shear_cl_6_4 = 20. 471.9416063352395
+      - 2pt_like.angle_range_galaxy_shear_cl_6_5 = 20. 555.9309893052831
+      - 2pt_like.angle_range_galaxy_shear_cl_6_6 = 20. 681.9150637603484
+
+  kmaxggl_04_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_galaxy_cl_1_1 = 20. 239.39105555860598
+      - 2pt_like.angle_range_galaxy_cl_2_2 = 20. 391.0630142534701
+      - 2pt_like.angle_range_galaxy_cl_3_3 = 20. 537.554970928479
+      - 2pt_like.angle_range_galaxy_cl_4_4 = 20. 649.8110690311665
+      - 2pt_like.angle_range_galaxy_cl_5_5 = 20. 753.7349237027927
+      - 2pt_like.angle_range_galaxy_cl_6_6 = 20. 920.9305350153436
+      - 2pt_like.angle_range_galaxy_shear_cl_1_1 = 20. 195.42538981306302
+      - 2pt_like.angle_range_galaxy_shear_cl_1_2 = 20. 301.40112854677125
+      - 2pt_like.angle_range_galaxy_shear_cl_1_3 = 20. 426.4907665224834
+      - 2pt_like.angle_range_galaxy_shear_cl_1_4 = 20. 617.8205155796082
+      - 2pt_like.angle_range_galaxy_shear_cl_1_5 = 20. 735.1415506102228
+      - 2pt_like.angle_range_galaxy_shear_cl_1_6 = 20. 900.2275683104494
+      - 2pt_like.angle_range_galaxy_shear_cl_2_1 = 20. 205.8380162758199
+      - 2pt_like.angle_range_galaxy_shear_cl_2_2 = 20. 331.7338838817041
+      - 2pt_like.angle_range_galaxy_shear_cl_2_3 = 20. 471.61818122157547
+      - 2pt_like.angle_range_galaxy_shear_cl_2_4 = 20. 585.8299621280498
+      - 2pt_like.angle_range_galaxy_shear_cl_2_5 = 20. 716.548177517653
+      - 2pt_like.angle_range_galaxy_shear_cl_2_6 = 20. 776.0097680810844
+      - 2pt_like.angle_range_galaxy_shear_cl_3_1 = 20. 209.82074222215226
+      - 2pt_like.angle_range_galaxy_shear_cl_3_2 = 20. 343.03457037025373
+      - 2pt_like.angle_range_galaxy_shear_cl_3_3 = 20. 492.90012703686796
+      - 2pt_like.angle_range_galaxy_shear_cl_3_4 = 20. 609.4622266664568
+      - 2pt_like.angle_range_galaxy_shear_cl_3_5 = 20. 697.9548044250832
+      - 2pt_like.angle_range_galaxy_shear_cl_3_6 = 20. 651.7919678517194
+      - 2pt_like.angle_range_galaxy_shear_cl_4_1 = 20. 209.99157855097502
+      - 2pt_like.angle_range_galaxy_shear_cl_4_2 = 20. 349.9856835366575
+      - 2pt_like.angle_range_galaxy_shear_cl_4_3 = 20. 509.9789463774375
+      - 2pt_like.angle_range_galaxy_shear_cl_4_4 = 20. 629.9738935080226
+      - 2pt_like.angle_range_galaxy_shear_cl_4_5 = 20. 729.96968278351
+      - 2pt_like.angle_range_galaxy_shear_cl_4_6 = 20. 879.5246016055553
+      - 2pt_like.angle_range_galaxy_shear_cl_5_1 = 20. 216.8648525518717
+      - 2pt_like.angle_range_galaxy_shear_cl_5_2 = 20. 354.7747542531195
+      - 2pt_like.angle_range_galaxy_shear_cl_5_3 = 20. 515.669639571242
+      - 2pt_like.angle_range_galaxy_shear_cl_5_4 = 20. 630.5945576556151
+      - 2pt_like.angle_range_galaxy_shear_cl_5_5 = 20. 745.5194757399883
+      - 2pt_like.angle_range_galaxy_shear_cl_5_6 = 20. 906.4143610581107
+      - 2pt_like.angle_range_galaxy_shear_cl_6_1 = 20. 229.1983545867828
+      - 2pt_like.angle_range_galaxy_shear_cl_6_2 = 20. 338.79753188017423
+      - 2pt_like.angle_range_galaxy_shear_cl_6_3 = 20. 503.19629782026135
+      - 2pt_like.angle_range_galaxy_shear_cl_6_4 = 20. 640.1952694370005
+      - 2pt_like.angle_range_galaxy_shear_cl_6_5 = 20. 749.794446730392
+      - 2pt_like.angle_range_galaxy_shear_cl_6_6 = 20. 914.193212670479
+
+  kmaxggl_05_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_galaxy_cl_1_1 = 20. 302.641410444689
+      - 2pt_like.angle_range_galaxy_cl_2_2 = 20. 484.6759374585093
+      - 2pt_like.angle_range_galaxy_cl_3_3 = 20. 669.3449955990354
+      - 2pt_like.angle_range_galaxy_cl_4_4 = 20. 811.4104321961821
+      - 2pt_like.angle_range_galaxy_cl_5_5 = 20. 944.5628709942031
+      - 2pt_like.angle_range_galaxy_cl_6_6 = 20. 1154.4043771502973
+      - 2pt_like.angle_range_galaxy_shear_cl_1_1 = 20. 246.15600044779146
+      - 2pt_like.angle_range_galaxy_shear_cl_1_2 = 20. 376.1785803251357
+      - 2pt_like.angle_range_galaxy_shear_cl_1_3 = 20. 534.094740091541
+      - 2pt_like.angle_range_galaxy_shear_cl_1_4 = 20. 772.3172403817341
+      - 2pt_like.angle_range_galaxy_shear_cl_1_5 = 20. 921.7686546284908
+      - 2pt_like.angle_range_galaxy_shear_cl_1_6 = 20. 1128.9731687691794
+      - 2pt_like.angle_range_galaxy_shear_cl_2_1 = 20. 265.5705575122588
+      - 2pt_like.angle_range_galaxy_shear_cl_2_2 = 20. 401.87485485213017
+      - 2pt_like.angle_range_galaxy_shear_cl_2_3 = 20. 589.2932636944533
+      - 2pt_like.angle_range_galaxy_shear_cl_2_4 = 20. 733.2240485672862
+      - 2pt_like.angle_range_galaxy_shear_cl_2_5 = 20. 876.1802218970663
+      - 2pt_like.angle_range_galaxy_shear_cl_2_6 = 20. 849.2298765768846
+      - 2pt_like.angle_range_galaxy_shear_cl_3_1 = 20. 274.7730884258312
+      - 2pt_like.angle_range_galaxy_shear_cl_3_2 = 20. 417.34321296281723
+      - 2pt_like.angle_range_galaxy_shear_cl_3_3 = 20. 621.0148194442259
+      - 2pt_like.angle_range_galaxy_shear_cl_3_4 = 20. 763.5849439812118
+      - 2pt_like.angle_range_galaxy_shear_cl_3_5 = 20. 876.1802218970663
+      - 2pt_like.angle_range_galaxy_shear_cl_3_6 = 20. 823.7986681957669
+      - 2pt_like.angle_range_galaxy_shear_cl_4_1 = 20. 280.0659205075906
+      - 2pt_like.angle_range_galaxy_shear_cl_4_2 = 20. 427.3746044208218
+      - 2pt_like.angle_range_galaxy_shear_cl_4_3 = 20. 623.7861829717968
+      - 2pt_like.angle_range_galaxy_shear_cl_4_4 = 20. 771.0948668850281
+      - 2pt_like.angle_range_galaxy_shear_cl_4_5 = 20. 918.4035507982593
+      - 2pt_like.angle_range_galaxy_shear_cl_4_6 = 20. 1103.5419603880619
+      - 2pt_like.angle_range_galaxy_shear_cl_5_1 = 20. 264.5535656898396
+      - 2pt_like.angle_range_galaxy_shear_cl_5_2 = 20. 434.2559428163994
+      - 2pt_like.angle_range_galaxy_shear_cl_5_3 = 20. 632.2420494640525
+      - 2pt_like.angle_range_galaxy_shear_cl_5_4 = 20. 773.6606970695188
+      - 2pt_like.angle_range_galaxy_shear_cl_5_5 = 20. 915.0793446749854
+      - 2pt_like.angle_range_galaxy_shear_cl_5_6 = 20. 1113.0654513226384
+      - 2pt_like.angle_range_galaxy_shear_cl_6_1 = 20. 280.4179432334785
+      - 2pt_like.angle_range_galaxy_shear_cl_6_2 = 20. 449.4291577544026
+      - 2pt_like.angle_range_galaxy_shear_cl_6_3 = 20. 618.4403722753267
+      - 2pt_like.angle_range_galaxy_shear_cl_6_4 = 20. 787.4515867962508
+      - 2pt_like.angle_range_galaxy_shear_cl_6_5 = 20. 922.66055841299
+      - 2pt_like.angle_range_galaxy_shear_cl_6_6 = 20. 1125.474015838099
+
+  kmaxggl_06_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_galaxy_cl_1_1 = 20. 361.04174713148575
+      - 2pt_like.angle_range_galaxy_cl_2_2 = 20. 582.997728520217
+      - 2pt_like.angle_range_galaxy_cl_3_3 = 20. 787.2519947188425
+      - 2pt_like.angle_range_galaxy_cl_4_4 = 20. 980.1124337240872
+      - 2pt_like.angle_range_galaxy_cl_5_5 = 20. 1143.7925048318982
+      - 2pt_like.angle_range_galaxy_cl_6_6 = 20. 1367.1752525803568
+      - 2pt_like.angle_range_galaxy_shear_cl_1_1 = 20. 286.5852005373497
+      - 2pt_like.angle_range_galaxy_shear_cl_1_2 = 20. 439.7482963901628
+      - 2pt_like.angle_range_galaxy_shear_cl_1_3 = 20. 627.8156881098491
+      - 2pt_like.angle_range_galaxy_shear_cl_1_4 = 20. 933.9166035467497
+      - 2pt_like.angle_range_galaxy_shear_cl_1_5 = 20. 1089.8023855541887
+      - 2pt_like.angle_range_galaxy_shear_cl_1_6 = 20. 1337.0158025230155
+      - 2pt_like.angle_range_galaxy_shear_cl_2_1 = 20. 311.31466901471055
+      - 2pt_like.angle_range_galaxy_shear_cl_2_2 = 20. 492.10347042353686
+      - 2pt_like.angle_range_galaxy_shear_cl_2_3 = 20. 713.0675610343246
+      - 2pt_like.angle_range_galaxy_shear_cl_2_4 = 20. 887.7207733694122
+      - 2pt_like.angle_range_galaxy_shear_cl_2_5 = 20. 1062.807325915334
+      - 2pt_like.angle_range_galaxy_shear_cl_2_6 = 20. 1005.2618518922616
+      - 2pt_like.angle_range_galaxy_shear_cl_3_1 = 20. 323.0737061109975
+      - 2pt_like.angle_range_galaxy_shear_cl_3_2 = 20. 515.7344483331498
+      - 2pt_like.angle_range_galaxy_shear_cl_3_3 = 20. 732.4777833330711
+      - 2pt_like.angle_range_galaxy_shear_cl_3_4 = 20. 925.1385255552234
+      - 2pt_like.angle_range_galaxy_shear_cl_3_5 = 20. 1035.8122662764792
+      - 2pt_like.angle_range_galaxy_shear_cl_3_6 = 20. 975.1024018349203
+      - 2pt_like.angle_range_galaxy_shear_cl_4_1 = 20. 330.1411046091087
+      - 2pt_like.angle_range_galaxy_shear_cl_4_2 = 20. 504.7635253049862
+      - 2pt_like.angle_range_galaxy_shear_cl_4_3 = 20. 766.6971563488024
+      - 2pt_like.angle_range_galaxy_shear_cl_4_4 = 20. 941.3195770446799
+      - 2pt_like.angle_range_galaxy_shear_cl_4_5 = 20. 1086.8382609579112
+      - 2pt_like.angle_range_galaxy_shear_cl_4_6 = 20. 1306.8563524656743
+      - 2pt_like.angle_range_galaxy_shear_cl_5_1 = 20. 312.2422788278075
+      - 2pt_like.angle_range_galaxy_shear_cl_5_2 = 20. 513.7371313796792
+      - 2pt_like.angle_range_galaxy_shear_cl_5_3 = 20. 748.8144593568628
+      - 2pt_like.angle_range_galaxy_shear_cl_5_4 = 20. 950.3093119087346
+      - 2pt_like.angle_range_galaxy_shear_cl_5_5 = 20. 1118.2216890352943
+      - 2pt_like.angle_range_galaxy_shear_cl_5_6 = 20. 1353.2990170124779
+      - 2pt_like.angle_range_galaxy_shear_cl_6_1 = 20. 331.63753188017415
+      - 2pt_like.angle_range_galaxy_shear_cl_6_2 = 20. 532.660989305283
+      - 2pt_like.angle_range_galaxy_shear_cl_6_3 = 20. 773.8891382154136
+      - 2pt_like.angle_range_galaxy_shear_cl_6_4 = 20. 934.7079041555007
+      - 2pt_like.angle_range_galaxy_shear_cl_6_5 = 20. 1095.5266700955879
+      - 2pt_like.angle_range_galaxy_shear_cl_6_6 = 20. 1336.7548190057184
+
+  kmaxggl_07_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_galaxy_cl_1_1 = 20. 422.5021020175687
+      - 2pt_like.angle_range_galaxy_cl_2_2 = 20. 667.7573499402533
+      - 2pt_like.angle_range_galaxy_cl_3_3 = 20. 928.1117885524611
+      - 2pt_like.angle_range_galaxy_cl_4_4 = 20. 1129.2678393447684
+      - 2pt_like.angle_range_galaxy_cl_5_5 = 20. 1320.2279223038813
+      - 2pt_like.angle_range_galaxy_cl_6_6 = 20. 1614.8338197439807
+      - 2pt_like.angle_range_galaxy_shear_cl_1_1 = 20. 343.6993690809558
+      - 2pt_like.angle_range_galaxy_shear_cl_1_2 = 20. 521.5890499535303
+      - 2pt_like.angle_range_galaxy_shear_cl_1_3 = 20. 721.5366361281574
+      - 2pt_like.angle_range_galaxy_shear_cl_1_4 = 20. 1075.9693708045413
+      - 2pt_like.angle_range_galaxy_shear_cl_1_5 = 20. 1289.0320193918842
+      - 2pt_like.angle_range_galaxy_shear_cl_1_6 = 20. 1579.946128010416
+      - 2pt_like.angle_range_galaxy_shear_cl_2_1 = 20. 357.0587805171623
+      - 2pt_like.angle_range_galaxy_shear_cl_2_2 = 20. 565.2940488274597
+      - 2pt_like.angle_range_galaxy_shear_cl_2_3 = 20. 819.8038212067121
+      - 2pt_like.angle_range_galaxy_shear_cl_2_4 = 20. 1022.6709022643143
+      - 2pt_like.angle_range_galaxy_shear_cl_2_5 = 20. 1226.6402135678898
+      - 2pt_like.angle_range_galaxy_shear_cl_2_6 = 20. 1161.2938272076385
+      - 2pt_like.angle_range_galaxy_shear_cl_3_1 = 20. 371.3743237961637
+      - 2pt_like.angle_range_galaxy_shear_cl_3_2 = 20. 593.7585230553414
+      - 2pt_like.angle_range_galaxy_shear_cl_3_3 = 20. 871.7387721293134
+      - 2pt_like.angle_range_galaxy_shear_cl_3_4 = 20. 1094.1229713884911
+      - 2pt_like.angle_range_galaxy_shear_cl_3_5 = 20. 1226.6402135678898
+      - 2pt_like.angle_range_galaxy_shear_cl_3_6 = 20. 1126.4061354740736
+      - 2pt_like.angle_range_galaxy_shear_cl_4_1 = 20. 380.2162887106268
+      - 2pt_like.angle_range_galaxy_shear_cl_4_2 = 20. 582.1524461891506
+      - 2pt_like.angle_range_galaxy_shear_cl_4_3 = 20. 885.0566824069363
+      - 2pt_like.angle_range_galaxy_shear_cl_4_4 = 20. 1086.99283988546
+      - 2pt_like.angle_range_galaxy_shear_cl_4_5 = 20. 1255.272971117563
+      - 2pt_like.angle_range_galaxy_shear_cl_4_6 = 20. 1545.0584362768511
+      - 2pt_like.angle_range_galaxy_shear_cl_5_1 = 20. 359.93099196577543
+      - 2pt_like.angle_range_galaxy_shear_cl_5_2 = 20. 593.218319942959
+      - 2pt_like.angle_range_galaxy_shear_cl_5_3 = 20. 865.3868692496733
+      - 2pt_like.angle_range_galaxy_shear_cl_5_4 = 20. 1098.674197226857
+      - 2pt_like.angle_range_galaxy_shear_cl_5_5 = 20. 1293.0803038745098
+      - 2pt_like.angle_range_galaxy_shear_cl_5_6 = 20. 1565.2488531812241
+      - 2pt_like.angle_range_galaxy_shear_cl_6_1 = 20. 382.8571205268699
+      - 2pt_like.angle_range_galaxy_shear_cl_6_2 = 20. 615.8928208561636
+      - 2pt_like.angle_range_galaxy_shear_cl_6_3 = 20. 895.535661251316
+      - 2pt_like.angle_range_galaxy_shear_cl_6_4 = 20. 1081.964221514751
+      - 2pt_like.angle_range_galaxy_shear_cl_6_5 = 20. 1268.392781778186
+      - 2pt_like.angle_range_galaxy_shear_cl_6_6 = 20. 1594.642762239197
+
+  kmaxwl_10_lmin100:
+      params:
+      - 2pt_like.angle_range_cellWL_1_1 = 100. 102.27410545170167
+      - 2pt_like.angle_range_cellWL_1_2 = 100. 106.85822300490352
+      - 2pt_like.angle_range_cellWL_1_3 = 100. 126.83296388884517
+      - 2pt_like.angle_range_cellWL_1_4 = 100. 151.93868391323124
+      - 2pt_like.angle_range_cellWL_1_5 = 100. 119.55491808437317
+      - 2pt_like.angle_range_cellWL_1_6 = 100. 141.62897161673925
+      - 2pt_like.angle_range_cellWL_2_2 = 100. 171.43037167483922
+      - 2pt_like.angle_range_cellWL_2_3 = 100. 165.77728518512689
+      - 2pt_like.angle_range_cellWL_2_4 = 100. 199.25157855097498
+      - 2pt_like.angle_range_cellWL_2_5 = 100. 174.33237712655975
+      - 2pt_like.angle_range_cellWL_2_6 = 100. 207.44345742510887
+      - 2pt_like.angle_range_cellWL_3_3 = 100. 204.7216064814086
+      - 2pt_like.angle_range_cellWL_3_4 = 100. 246.56447318871872
+      - 2pt_like.angle_range_cellWL_3_5 = 100. 229.10983616874634
+      - 2pt_like.angle_range_cellWL_3_6 = 100. 273.2579432334785
+      - 2pt_like.angle_range_cellWL_4_4 = 100. 246.56447318871872
+      - 2pt_like.angle_range_cellWL_4_5 = 100. 283.8872952109329
+      - 2pt_like.angle_range_cellWL_4_6 = 100. 273.2579432334785
+      - 2pt_like.angle_range_cellWL_5_5 = 100. 338.6647542531195
+      - 2pt_like.angle_range_cellWL_5_6 = 100. 339.0724290418481
+      - 2pt_like.angle_range_cellWL_6_6 = 100. 404.88691485021775
+
+  kmaxwl_10_lmin20:
+      params:
+      - 2pt_like.angle_range_cellWL_1_1 = 20. 102.27410545170167
+      - 2pt_like.angle_range_cellWL_1_2 = 20. 106.85822300490352
+      - 2pt_like.angle_range_cellWL_1_3 = 20. 126.83296388884517
+      - 2pt_like.angle_range_cellWL_1_4 = 20. 151.93868391323124
+      - 2pt_like.angle_range_cellWL_1_5 = 20. 119.55491808437317
+      - 2pt_like.angle_range_cellWL_1_6 = 20. 141.62897161673925
+      - 2pt_like.angle_range_cellWL_2_2 = 20. 171.43037167483922
+      - 2pt_like.angle_range_cellWL_2_3 = 20. 165.77728518512689
+      - 2pt_like.angle_range_cellWL_2_4 = 20. 199.25157855097498
+      - 2pt_like.angle_range_cellWL_2_5 = 20. 174.33237712655975
+      - 2pt_like.angle_range_cellWL_2_6 = 20. 207.44345742510887
+      - 2pt_like.angle_range_cellWL_3_3 = 20. 204.7216064814086
+      - 2pt_like.angle_range_cellWL_3_4 = 20. 246.56447318871872
+      - 2pt_like.angle_range_cellWL_3_5 = 20. 229.10983616874634
+      - 2pt_like.angle_range_cellWL_3_6 = 20. 273.2579432334785
+      - 2pt_like.angle_range_cellWL_4_4 = 20. 246.56447318871872
+      - 2pt_like.angle_range_cellWL_4_5 = 20. 283.8872952109329
+      - 2pt_like.angle_range_cellWL_4_6 = 20. 273.2579432334785
+      - 2pt_like.angle_range_cellWL_5_5 = 20. 338.6647542531195
+      - 2pt_like.angle_range_cellWL_5_6 = 20. 339.0724290418481
+      - 2pt_like.angle_range_cellWL_6_6 = 20. 404.88691485021775
+
+  kmaxwl_10_lmin20_cosmosis:
+      params:
+      - 2pt_like.angle_range_shear_cl_1_1 = 20. 102.27410545170167
+      - 2pt_like.angle_range_shear_cl_1_2 = 20. 106.85822300490352
+      - 2pt_like.angle_range_shear_cl_1_3 = 20. 126.83296388884517
+      - 2pt_like.angle_range_shear_cl_1_4 = 20. 151.93868391323124
+      - 2pt_like.angle_range_shear_cl_1_5 = 20. 119.55491808437317
+      - 2pt_like.angle_range_shear_cl_1_6 = 20. 141.62897161673925
+      - 2pt_like.angle_range_shear_cl_2_2 = 20. 171.43037167483922
+      - 2pt_like.angle_range_shear_cl_2_3 = 20. 165.77728518512689
+      - 2pt_like.angle_range_shear_cl_2_4 = 20. 199.25157855097498
+      - 2pt_like.angle_range_shear_cl_2_5 = 20. 174.33237712655975
+      - 2pt_like.angle_range_shear_cl_2_6 = 20. 207.44345742510887
+      - 2pt_like.angle_range_shear_cl_3_3 = 20. 204.7216064814086
+      - 2pt_like.angle_range_shear_cl_3_4 = 20. 246.56447318871872
+      - 2pt_like.angle_range_shear_cl_3_5 = 20. 229.10983616874634
+      - 2pt_like.angle_range_shear_cl_3_6 = 20. 273.2579432334785
+      - 2pt_like.angle_range_shear_cl_4_4 = 20. 246.56447318871872
+      - 2pt_like.angle_range_shear_cl_4_5 = 20. 283.8872952109329
+      - 2pt_like.angle_range_shear_cl_4_6 = 20. 273.2579432334785
+      - 2pt_like.angle_range_shear_cl_5_5 = 20. 338.6647542531195
+      - 2pt_like.angle_range_shear_cl_5_6 = 20. 339.0724290418481
+      - 2pt_like.angle_range_shear_cl_6_6 = 20. 404.88691485021775
+
+  kmaxwl_10_lmin100_cosmosis:
+      params:
+      - 2pt_like.angle_range_shear_cl_1_1 = 100. 102.27410545170167
+      - 2pt_like.angle_range_shear_cl_1_2 = 100. 106.85822300490352
+      - 2pt_like.angle_range_shear_cl_1_3 = 100. 126.83296388884517
+      - 2pt_like.angle_range_shear_cl_1_4 = 100. 151.93868391323124
+      - 2pt_like.angle_range_shear_cl_1_5 = 100. 119.55491808437317
+      - 2pt_like.angle_range_shear_cl_1_6 = 100. 141.62897161673925
+      - 2pt_like.angle_range_shear_cl_2_2 = 100. 171.43037167483922
+      - 2pt_like.angle_range_shear_cl_2_3 = 100. 165.77728518512689
+      - 2pt_like.angle_range_shear_cl_2_4 = 100. 199.25157855097498
+      - 2pt_like.angle_range_shear_cl_2_5 = 100. 174.33237712655975
+      - 2pt_like.angle_range_shear_cl_2_6 = 100. 207.44345742510887
+      - 2pt_like.angle_range_shear_cl_3_3 = 100. 204.7216064814086
+      - 2pt_like.angle_range_shear_cl_3_4 = 100. 246.56447318871872
+      - 2pt_like.angle_range_shear_cl_3_5 = 100. 229.10983616874634
+      - 2pt_like.angle_range_shear_cl_3_6 = 100. 273.2579432334785
+      - 2pt_like.angle_range_shear_cl_4_4 = 100. 246.56447318871872
+      - 2pt_like.angle_range_shear_cl_4_5 = 100. 283.8872952109329
+      - 2pt_like.angle_range_shear_cl_4_6 = 100. 273.2579432334785
+      - 2pt_like.angle_range_shear_cl_5_5 = 100. 338.6647542531195
+      - 2pt_like.angle_range_shear_cl_5_6 = 100. 339.0724290418481
+      - 2pt_like.angle_range_shear_cl_6_6 = 100. 404.88691485021775
